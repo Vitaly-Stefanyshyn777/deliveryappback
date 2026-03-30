@@ -22,9 +22,9 @@ export async function seedCoupons(): Promise<void> {
     },
     {
       code: 'ROSES15',
-      description: '-15% на категорію Рози',
+      description: '-15% на категорію Піца',
       discountPercent: 15,
-      appliesToCategory: 'Рози',
+      appliesToCategory: 'Піца',
       imageUrl:
         'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800',
       isActive: true,
@@ -57,4 +57,3 @@ if (require.main === module) {
       await prisma.$disconnect();
     });
 }
-

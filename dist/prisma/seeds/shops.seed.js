@@ -4,9 +4,27 @@ exports.seedShops = void 0;
 const client_1 = require("@prisma/client");
 const prisma = new client_1.PrismaClient();
 const shops = [
-    { name: 'Central Flowers', address: 'Khreshchatyk 1, Kyiv', rating: 4.9, latitude: 50.4501, longitude: 30.5234 },
-    { name: 'East Bloom', address: 'Kharkivske Hwy 20, Kyiv', rating: 4.4, latitude: 50.4049, longitude: 30.6056 },
-    { name: 'River Garden', address: 'Naberezhno-Lugova 8, Kyiv', rating: 3.8, latitude: 50.472, longitude: 30.516 },
+    {
+        name: 'Київ Делівері Хаб',
+        address: 'вул. Хрещатик, 22, Київ, Україна',
+        rating: 5.0,
+        latitude: 50.4501,
+        longitude: 30.5234,
+    },
+    {
+        name: 'Лівий Берег Кухня',
+        address: 'пр. Перемоги, 15, Київ, Україна',
+        rating: 5.0,
+        latitude: 50.4049,
+        longitude: 30.6056,
+    },
+    {
+        name: 'Львівський Фуд Пойнт',
+        address: 'вул. Шевченка, 8, Львів, Україна',
+        rating: 5.0,
+        latitude: 49.8397,
+        longitude: 24.0297,
+    },
 ];
 async function seedShops() {
     for (const shop of shops) {

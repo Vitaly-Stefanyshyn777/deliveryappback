@@ -35,7 +35,6 @@ var MyLogger_1;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MyLogger = void 0;
 const winston = __importStar(require("winston"));
-const chalk = __importStar(require("chalk"));
 const winston_1 = require("winston");
 const common_1 = require("@nestjs/common");
 let MyLogger = MyLogger_1 = class MyLogger {
@@ -114,9 +113,21 @@ let MyLogger = MyLogger_1 = class MyLogger {
     }
     logToConsole(level, message) {
         let result;
-        const color = chalk.default;
         const currentDate = new Date();
         const time = `${currentDate.getHours()}:${currentDate.getMinutes()}:${currentDate.getSeconds()}`;
+        const color = {
+            blue: (value) => `\x1b[34m${value}\x1b[0m`,
+            green: (value) => `\x1b[32m${value}\x1b[0m`,
+            red: (value) => `\x1b[31m${value}\x1b[0m`,
+            yellow: (value) => `\x1b[33m${value}\x1b[0m`,
+            dim: {
+                yellow: {
+                    bold: {
+                        underline: (value) => `\x1b[2m\x1b[33m\x1b[1m\x1b[4m${value}\x1b[0m`,
+                    },
+                },
+            },
+        };
         switch (level) {
             default:
             case 'info':

@@ -1,5 +1,4 @@
 import * as winston from 'winston';
-import * as chalk from 'chalk';
 import { createLogger, LoggerOptions } from 'winston';
 import { Injectable, LoggerService } from '@nestjs/common';
 
@@ -99,12 +98,24 @@ export class MyLogger implements LoggerService {
     this.logger.configure(options);
   }
 
-  // this method just for printing a cool log in your terminal , using chalk
+  // this method prints a colored log in the terminal without extra runtime deps
   private logToConsole(level: string, message: string): void {
     let result;
-    const color = chalk.default;
     const currentDate = new Date();
     const time = `${currentDate.getHours()}:${currentDate.getMinutes()}:${currentDate.getSeconds()}`;
+    const color = {
+      blue: (value: string) => `\x1b[34m${value}\x1b[0m`,
+      green: (value: string) => `\x1b[32m${value}\x1b[0m`,
+      red: (value: string) => `\x1b[31m${value}\x1b[0m`,
+      yellow: (value: string) => `\x1b[33m${value}\x1b[0m`,
+      dim: {
+        yellow: {
+          bold: {
+            underline: (value: string) => `\x1b[2m\x1b[33m\x1b[1m\x1b[4m${value}\x1b[0m`,
+          },
+        },
+      },
+    };
 
     switch (level) {
       default:

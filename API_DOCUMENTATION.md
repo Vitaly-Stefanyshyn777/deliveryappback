@@ -1,6 +1,6 @@
 # 🌻 Flower Shop API Documentation
 
-REST API для квіткового магазину з системою замовлень, каталогом квітів та управлінням магазинами.
+REST API для сервісу доставки їжі з системою замовлень, каталогом товарів та управлінням точками доставки.
 
 ## 📋 Зміст
 
@@ -77,11 +77,11 @@ const { url, publicId } = await response.json();
 
 ---
 
-## 🌸 Квіти (Products)
+## 🍔 Товари (Products)
 
 ### GET /products
 
-Отримати список квітів з пагінацією та фільтрами.
+Отримати список товарів з пагінацією та фільтрами.
 
 **Query параметри:**
 
@@ -94,7 +94,7 @@ const { url, publicId } = await response.json();
 **Приклад запиту:**
 
 ```bash
-GET /api/v1/products?page=1&limit=10&category=Рози&search=червоні
+GET /api/v1/products?page=1&limit=10&category=Бургери&search=бургер
 ```
 
 **Відповідь:**
@@ -104,11 +104,11 @@ GET /api/v1/products?page=1&limit=10&category=Рози&search=червоні
   "items": [
     {
       "id": "uuid",
-      "name": "Червоні троянди",
-      "description": "Красиві червоні троянди для особливих моментів",
-      "price": 450,
-      "category": "Рози",
-      "imageUrl": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400",
+      "name": "Бургер Делюкс",
+      "description": "Бургер Делюкс для швидкої доставки",
+      "price": 320,
+      "category": "Бургери",
+      "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400",
       "isActive": true,
       "createdAt": "2025-01-16T22:00:00.000Z",
       "updatedAt": "2025-01-16T22:00:00.000Z"
@@ -123,21 +123,21 @@ GET /api/v1/products?page=1&limit=10&category=Рози&search=червоні
 
 ### GET /products/categories
 
-Отримати список всіх категорій квітів.
+Отримати список всіх категорій товарів.
 
 **Відповідь:**
 
 ```json
-["Рози", "Тюльпани", "Лілії", "Хризантеми", "Орхідеї"]
+["Бургери", "Піца", "Салати", "Напої", "Десерти"]
 ```
 
-**Доступні категорії квітів:**
+**Доступні категорії товарів:**
 
-- **Рози** (5 видів) - від 420 до 480 грн
-- **Тюльпани** (5 видів) - від 350 до 390 грн
-- **Лілії** (4 види) - від 500 до 530 грн
-- **Хризантеми** (4 види) - від 300 до 330 грн
-- **Орхідеї** (2 види) - від 650 до 680 грн
+- **Бургери**
+- **Піца**
+- **Салати**
+- **Напої**
+- **Десерти**
 
 ### Query filters supported by GET /products
 
@@ -157,22 +157,22 @@ GET /api/v1/products?page=1&limit=10&category=Рози&search=червоні
 
 ### GET /products/:id
 
-Отримати один квіт за ID.
+Отримати один товар за ID.
 
 **Параметри:**
 
-- `id` (string, required) - UUID квіта
+- `id` (string, required) - UUID товару
 
 **Відповідь:**
 
 ```json
 {
   "id": "uuid",
-  "name": "Червоні троянди",
-  "description": "Красиві червоні троянди для особливих моментів",
-  "price": 450,
-  "category": "Рози",
-  "imageUrl": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400",
+  "name": "Бургер Делюкс",
+  "description": "Бургер Делюкс для швидкої доставки",
+  "price": 320,
+  "category": "Бургери",
+  "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400",
   "isActive": true,
   "createdAt": "2025-01-16T22:00:00.000Z",
   "updatedAt": "2025-01-16T22:00:00.000Z"
@@ -181,16 +181,16 @@ GET /api/v1/products?page=1&limit=10&category=Рози&search=червоні
 
 ### POST /products
 
-Створити новий квіт (для адміністратора).
+Створити новий товар (для адміністратора).
 
 **Тіло запиту:**
 
 ```json
 {
-  "name": "Нові квіти",
-  "description": "Опис квітів",
+  "name": "Новий товар",
+  "description": "Опис товару",
   "price": 500,
-  "category": "Рози",
+  "category": "Бургери",
   "imageUrl": "https://example.com/image.jpg",
   "isActive": true
 }
@@ -198,7 +198,7 @@ GET /api/v1/products?page=1&limit=10&category=Рози&search=червоні
 
 ### PATCH /products/:id
 
-Оновити квіт (для адміністратора).
+Оновити товар (для адміністратора).
 
 **Параметри:**
 
@@ -216,7 +216,7 @@ GET /api/v1/products?page=1&limit=10&category=Рози&search=червоні
 
 ### DELETE /products/:id
 
-Видалити квіт (для адміністратора).
+Видалити товар (для адміністратора).
 
 **Параметри:**
 
@@ -274,12 +274,12 @@ Upload an image by a remote URL.
   "items": [
     {
       "productId": "b0f5758e-3b8a-47ea-97e6-84524ce5425e",
-      "name": "Оранжеві троянди",
+      "name": "Бургер Делюкс",
       "qty": 2,
-      "price": 440
+      "price": 320
     }
   ],
-  "totalPrice": 880
+  "totalPrice": 640
 }
 ```
 
@@ -296,8 +296,8 @@ Upload an image by a remote URL.
   "updatedAt": "2025-01-16T22:00:00.000Z",
   "shop": {
     "id": "shop-uuid",
-    "name": "Квітковий рай",
-    "address": "вул. Садова, 5",
+    "name": "Київ Делівері Хаб",
+    "address": "вул. Хрещатик, 22, Київ, Україна",
     "latitude": 50.4501,
     "longitude": 30.5234
   },
@@ -305,7 +305,7 @@ Upload an image by a remote URL.
     {
       "id": "item-uuid",
       "productId": "product-uuid",
-      "name": "Червоні троянди",
+      "name": "Бургер Делюкс",
       "qty": 5,
       "price": 450
     }
@@ -374,7 +374,7 @@ Upload an image by a remote URL.
 
 ### GET /shops
 
-Отримати список магазинів.
+Отримати список точок доставки.
 
 **Query параметри:**
 
@@ -383,7 +383,7 @@ Upload an image by a remote URL.
 
 ### GET /shops/:id
 
-Отримати магазин за ID.
+Отримати точку доставки за ID.
 
 ### Example usage
 
@@ -481,7 +481,7 @@ const shops = await fetch(`${API_URL}/shops?minRating=4&maxRating=5`, {
 
 ### GET /shops/:id
 
-Отримати магазин за ID з координатами.
+Отримати точку доставки за ID з координатами.
 
 **Параметри:**
 
@@ -492,7 +492,7 @@ const shops = await fetch(`${API_URL}/shops?minRating=4&maxRating=5`, {
 ```json
 {
   "id": "761ed028-1003-43cd-aa26-26370908ab1d",
-  "name": "Квітковий рай",
+  "name": "Київ Делівері Хаб",
   "address": "вул. Хрещатик, 22, Київ, Україна",
   "latitude": 50.4501,
   "longitude": 30.5234,
@@ -501,11 +501,11 @@ const shops = await fetch(`${API_URL}/shops?minRating=4&maxRating=5`, {
 }
 ```
 
-### Доступні магазини:
+### Доступні точки доставки:
 
-- **Квітковий рай** (ID: `761ed028-1003-43cd-aa26-26370908ab1d`) - вул. Хрещатик, 22, Київ
-- **Ромашкове поле** (ID: `ee2cdbe6-5e6c-4222-bde3-d1fc754d6007`) - пр. Перемоги, 15, Київ
-- **Трояндовий сад** (ID: `15507b63-c0ab-4ae8-ba35-bb5bc9f834d1`) - вул. Шевченка, 8, Львів
+- **Київ Делівері Хаб** - вул. Хрещатик, 22, Київ, Україна
+- **Лівий Берег Кухня** - пр. Перемоги, 15, Київ, Україна
+- **Львівський Фуд Пойнт** - вул. Шевченка, 8, Львів, Україна
 
 ---
 
@@ -611,22 +611,22 @@ const shops = await fetch(`${API_URL}/shops?minRating=4&maxRating=5`, {
 
 ## 📝 Приклади використання
 
-### Отримати квіти категорії "Рози"
+### Отримати товари категорії "Бургери"
 
 ```bash
-curl -X GET "http://localhost:3300/api/v1/products?category=Рози&limit=5"
+curl -X GET "http://localhost:3300/api/v1/products?category=Бургери&limit=5"
 ```
 
-### Отримати тюльпани
+### Отримати піцу
 
 ```bash
-curl -X GET "http://localhost:3300/api/v1/products?category=Тюльпани&limit=10"
+curl -X GET "http://localhost:3300/api/v1/products?category=Піца&limit=10"
 ```
 
-### Отримати лілії
+### Отримати салати
 
 ```bash
-curl -X GET "http://localhost:3300/api/v1/products?category=Лілії&limit=10"
+curl -X GET "http://localhost:3300/api/v1/products?category=Салати&limit=10"
 ```
 
 ### Створити замовлення
@@ -651,10 +651,10 @@ curl -X POST "http://localhost:3300/api/v1/orders" \
   }'
 ```
 
-### Пошук квітів
+### Пошук товарів
 
 ```bash
-curl -X GET "http://localhost:3300/api/v1/products?search=троянди&page=1&limit=10"
+curl -X GET "http://localhost:3300/api/v1/products?search=бургер&page=1&limit=10"
 ```
 
 ---

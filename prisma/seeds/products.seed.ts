@@ -2,168 +2,148 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-const flowerData = [
+const foodData = [
   {
-    name: 'Червоні троянди',
-    price: 450,
-    category: 'Рози',
-    imageUrl:
-      'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400',
-  },
-  {
-    name: 'Білі троянди',
-    price: 420,
-    category: 'Рози',
-    imageUrl:
-      'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400',
-  },
-  {
-    name: 'Рожеві троянди',
-    price: 480,
-    category: 'Рози',
-    imageUrl:
-      'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400',
-  },
-  {
-    name: 'Жовті троянди',
-    price: 460,
-    category: 'Рози',
-    imageUrl:
-      'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400',
-  },
-  {
-    name: 'Оранжеві троянди',
-    price: 440,
-    category: 'Рози',
-    imageUrl:
-      'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400',
-  },
-  {
-    name: 'Червоні тюльпани',
-    price: 380,
-    category: 'Тюльпани',
-    imageUrl:
-      'https://images.unsplash.com/photo-1520637836862-4d197d17c88a?w=400',
-  },
-  {
-    name: 'Жовті тюльпани',
-    price: 350,
-    category: 'Тюльпани',
-    imageUrl:
-      'https://images.unsplash.com/photo-1520637836862-4d197d17c88a?w=400',
-  },
-  {
-    name: 'Білі тюльпани',
-    price: 360,
-    category: 'Тюльпани',
-    imageUrl:
-      'https://images.unsplash.com/photo-1520637836862-4d197d17c88a?w=400',
-  },
-  {
-    name: 'Рожеві тюльпани',
-    price: 370,
-    category: 'Тюльпани',
-    imageUrl:
-      'https://images.unsplash.com/photo-1520637836862-4d197d17c88a?w=400',
-  },
-  {
-    name: 'Фіолетові тюльпани',
-    price: 390,
-    category: 'Тюльпани',
-    imageUrl:
-      'https://images.unsplash.com/photo-1520637836862-4d197d17c88a?w=400',
-  },
-  {
-    name: 'Білі лілії',
-    price: 520,
-    category: 'Лілії',
-    imageUrl:
-      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400',
-  },
-  {
-    name: 'Рожеві лілії',
-    price: 500,
-    category: 'Лілії',
-    imageUrl:
-      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400',
-  },
-  {
-    name: 'Оранжеві лілії',
-    price: 510,
-    category: 'Лілії',
-    imageUrl:
-      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400',
-  },
-  {
-    name: 'Червоні лілії',
-    price: 530,
-    category: 'Лілії',
-    imageUrl:
-      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400',
-  },
-  {
-    name: 'Білі хризантеми',
+    name: 'Бургер Делюкс',
     price: 320,
-    category: 'Хризантеми',
-    imageUrl:
-      'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400',
+    category: 'Бургери',
+    imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800',
   },
   {
-    name: 'Рожеві хризантеми',
-    price: 300,
-    category: 'Хризантеми',
-    imageUrl:
-      'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400',
+    name: 'Чізбургер Класичний',
+    price: 280,
+    category: 'Бургери',
+    imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800',
   },
   {
-    name: 'Жовті хризантеми',
+    name: 'Маргарита',
+    price: 360,
+    category: 'Піца',
+    imageUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800',
+  },
+  {
+    name: 'Пепероні',
+    price: 390,
+    category: 'Піца',
+    imageUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800',
+  },
+  {
+    name: 'Салат Цезар',
+    price: 210,
+    category: 'Салати',
+    imageUrl: 'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=800',
+  },
+  {
+    name: 'Грецький салат',
+    price: 190,
+    category: 'Салати',
+    imageUrl: 'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=800',
+  },
+  {
+    name: 'Кола',
+    price: 65,
+    category: 'Напої',
+    imageUrl: 'https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800',
+  },
+  {
+    name: 'Моршинська',
+    price: 50,
+    category: 'Напої',
+    imageUrl: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?w=800',
+  },
+  {
+    name: 'Чізкейк',
+    price: 170,
+    category: 'Десерти',
+    imageUrl: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800',
+  },
+  {
+    name: 'Шоколадний торт',
+    price: 190,
+    category: 'Десерти',
+    imageUrl: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800',
+  },
+  {
+    name: 'Бургер BBQ',
+    price: 340,
+    category: 'Бургери',
+    imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800',
+  },
+  {
+    name: 'Піцца 4 Сири',
+    price: 410,
+    category: 'Піца',
+    imageUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800',
+  },
+  {
+    name: 'Лимонад',
+    price: 75,
+    category: 'Напої',
+    imageUrl: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=800',
+  },
+  {
+    name: 'Картопля Фрі',
+    price: 120,
+    category: 'Снеки',
+    imageUrl: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800',
+  },
+  {
+    name: 'Кріспі Чікен',
     price: 310,
-    category: 'Хризантеми',
-    imageUrl:
-      'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400',
+    category: 'Бургери',
+    imageUrl: 'https://images.unsplash.com/photo-1567620832903-c7f7a1e6c3b1?w=800',
   },
   {
-    name: 'Фіолетові хризантеми',
-    price: 330,
-    category: 'Хризантеми',
-    imageUrl:
-      'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400',
+    name: 'Салат з лососем',
+    price: 250,
+    category: 'Салати',
+    imageUrl: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=800',
   },
   {
-    name: 'Сині орхідеї',
-    price: 680,
-    category: 'Орхідеї',
-    imageUrl:
-      'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400',
+    name: 'Піцца Міт Ловер',
+    price: 430,
+    category: 'Піца',
+    imageUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800',
   },
   {
-    name: 'Білі орхідеї',
-    price: 650,
-    category: 'Орхідеї',
-    imageUrl:
-      'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400',
+    name: 'Еспресо',
+    price: 55,
+    category: 'Напої',
+    imageUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800',
+  },
+  {
+    name: 'Капучино',
+    price: 65,
+    category: 'Напої',
+    imageUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800',
+  },
+  {
+    name: 'Сирники',
+    price: 145,
+    category: 'Десерти',
+    imageUrl: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800',
   },
 ];
 
 export async function seedProducts() {
-  console.log('🌻 Seeding products...');
+  console.log('🍔 Seeding products...');
 
-  for (const flower of flowerData) {
+  for (const food of foodData) {
     await prisma.product.upsert({
-      where: { name: flower.name },
+      where: { name: food.name },
       update: {},
       create: {
-        name: flower.name,
-        price: flower.price,
-        category: flower.category,
-        imageUrl: flower.imageUrl,
-        description: `Красиві ${flower.name.toLowerCase()} для особливих моментів`,
+        name: food.name,
+        price: food.price,
+        category: food.category,
+        imageUrl: food.imageUrl,
+        description: `${food.name} для швидкої доставки`,
         isActive: true,
       },
     });
   }
 
-  console.log(`✅ Seeded ${flowerData.length} products`);
+  console.log(`✅ Seeded ${foodData.length} products`);
 }
 
 export default seedProducts;

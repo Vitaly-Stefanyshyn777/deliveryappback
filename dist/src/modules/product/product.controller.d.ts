@@ -23,22 +23,22 @@ export declare class ProductController {
             discountPercent: number;
             id: string;
             name: string;
+            createdAt: Date;
+            updatedAt: Date;
             description: string;
+            isActive: boolean;
+            imageUrl: string;
             price: number;
             priceOriginal: number;
             category: string;
-            imageUrl: string;
-            isActive: boolean;
             isHit: boolean;
             isNew: boolean;
-            createdAt: Date;
-            updatedAt: Date;
         }[];
         total: number;
         page: number;
         limit: number;
         totalPages: number;
-        sortBy: "name" | "price" | "createdAt" | "discountPercent";
+        sortBy: "name" | "createdAt" | "discountPercent" | "price";
         sortOrder: "asc" | "desc";
     }>;
     findOne(id: string): Promise<import("@prisma/client/runtime").GetResult<{
