@@ -29,12 +29,7 @@ async function bootstrap() {
 
   app.use(
     cors({
-      origin: [
-        'http://localhost:3000',
-        'https://flower-delivery-blush.vercel.app',
-        'https://flower-delivery.vercel.app',
-        process.env.FRONTEND_URL,
-      ].filter(Boolean),
+      origin: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       credentials: true,
     }),
