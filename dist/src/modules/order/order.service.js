@@ -48,7 +48,7 @@ let OrderService = OrderService_1 = class OrderService {
                         })),
                     },
                 },
-                include: { shop: true, items: true },
+                include: { shop: true, items: { include: { product: true } } },
             }),
         ])
             .then(([order]) => order);
@@ -63,7 +63,7 @@ let OrderService = OrderService_1 = class OrderService {
                 skip,
                 take: limit,
                 orderBy: { createdAt: 'desc' },
-                include: { shop: true, items: true },
+                include: { shop: true, items: { include: { product: true } } },
             }),
             this.prisma.order.count(),
         ]);
@@ -78,7 +78,7 @@ let OrderService = OrderService_1 = class OrderService {
     async findOne(id) {
         const order = await this.prisma.order.findUnique({
             where: { id },
-            include: { shop: true, items: true },
+            include: { shop: true, items: { include: { product: true } } },
         });
         if (!order)
             throw new common_1.NotFoundException('Order not found');
@@ -95,7 +95,7 @@ let OrderService = OrderService_1 = class OrderService {
         const items = await this.prisma.order.findMany({
             where,
             orderBy: { createdAt: 'desc' },
-            include: { shop: true, items: true },
+            include: { shop: true, items: { include: { product: true } } },
         });
         return { items, total: items.length };
     }

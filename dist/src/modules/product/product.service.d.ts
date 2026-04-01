@@ -3,6 +3,7 @@ import { CreateProductDto, UpdateProductDto, ProductQueryDto } from './product.d
 export declare class ProductService {
     private readonly prisma;
     private static readonly MAX_LIMIT;
+    private static readonly FALLBACK_IMAGE_URL;
     constructor(prisma: PrismaService);
     create(dto: CreateProductDto): Promise<import("@prisma/client/runtime").GetResult<{
         id: string;
@@ -20,41 +21,41 @@ export declare class ProductService {
     }, unknown, never> & {}>;
     findAll(query: ProductQueryDto): Promise<{
         items: {
+            imageUrl: string;
             discountPercent: number;
             id: string;
             name: string;
-            createdAt: Date;
-            updatedAt: Date;
             description: string;
-            isActive: boolean;
-            imageUrl: string;
             price: number;
             priceOriginal: number;
             category: string;
+            isActive: boolean;
             isHit: boolean;
             isNew: boolean;
+            createdAt: Date;
+            updatedAt: Date;
         }[];
         total: number;
         page: number;
         limit: number;
         totalPages: number;
-        sortBy: "name" | "createdAt" | "discountPercent" | "price";
+        sortBy: "name" | "price" | "createdAt" | "discountPercent";
         sortOrder: "asc" | "desc";
     }>;
-    findOne(id: string): Promise<import("@prisma/client/runtime").GetResult<{
+    findOne(id: string): Promise<{
+        imageUrl: string;
         id: string;
         name: string;
         description: string;
         price: number;
         priceOriginal: number;
         category: string;
-        imageUrl: string;
         isActive: boolean;
         isHit: boolean;
         isNew: boolean;
         createdAt: Date;
         updatedAt: Date;
-    }, unknown, never> & {}>;
+    }>;
     update(id: string, dto: UpdateProductDto): Promise<import("@prisma/client/runtime").GetResult<{
         id: string;
         name: string;

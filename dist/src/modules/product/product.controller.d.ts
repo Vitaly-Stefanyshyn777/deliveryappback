@@ -20,41 +20,41 @@ export declare class ProductController {
     getCategories(): Promise<string[]>;
     findAll(query: ProductQueryDto): Promise<{
         items: {
+            imageUrl: string;
             discountPercent: number;
             id: string;
             name: string;
-            createdAt: Date;
-            updatedAt: Date;
             description: string;
-            isActive: boolean;
-            imageUrl: string;
             price: number;
             priceOriginal: number;
             category: string;
+            isActive: boolean;
             isHit: boolean;
             isNew: boolean;
+            createdAt: Date;
+            updatedAt: Date;
         }[];
         total: number;
         page: number;
         limit: number;
         totalPages: number;
-        sortBy: "name" | "createdAt" | "discountPercent" | "price";
+        sortBy: "name" | "price" | "createdAt" | "discountPercent";
         sortOrder: "asc" | "desc";
     }>;
-    findOne(id: string): Promise<import("@prisma/client/runtime").GetResult<{
+    findOne(id: string): Promise<{
+        imageUrl: string;
         id: string;
         name: string;
         description: string;
         price: number;
         priceOriginal: number;
         category: string;
-        imageUrl: string;
         isActive: boolean;
         isHit: boolean;
         isNew: boolean;
         createdAt: Date;
         updatedAt: Date;
-    }, unknown, never> & {}>;
+    }>;
     update(id: string, dto: UpdateProductDto): Promise<import("@prisma/client/runtime").GetResult<{
         id: string;
         name: string;

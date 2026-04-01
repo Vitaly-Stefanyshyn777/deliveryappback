@@ -4,6 +4,8 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import express from 'express';
+import { join } from 'path';
 
 import { AppModule } from './modules/app/app.module';
 import { API_PREFIX } from './shared/constants/global.constants';
@@ -39,6 +41,9 @@ async function bootstrap() {
   );
 
   app.use(cookieParser());
+
+  // Static assets (product/coupon images) served by backend
+  app.use('/static', express.static(join(process.cwd(), 'public')));
 
   // Додаємо middleware для кореневого маршруту
   app.use('/', (req, res, next) => {

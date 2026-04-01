@@ -89,7 +89,7 @@ let CartService = class CartService {
                     })),
                 },
             },
-            include: { shop: true, items: true },
+            include: { shop: true, items: { include: { product: true } } },
         });
         await this.prisma.cartItem.deleteMany({ where: { cartId } });
         await this.prisma.cart.update({

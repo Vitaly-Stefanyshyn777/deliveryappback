@@ -25,6 +25,27 @@ const shops = [
         latitude: 49.8397,
         longitude: 24.0297,
     },
+    {
+        name: 'Одеса Маркет Кухня',
+        address: 'вул. Дерибасівська, 10, Одеса, Україна',
+        rating: 4.6,
+        latitude: 46.4846,
+        longitude: 30.7326,
+    },
+    {
+        name: 'Дніпро Сіті Фуд',
+        address: 'пр. Дмитра Яворницького, 50, Дніпро, Україна',
+        rating: 3.7,
+        latitude: 48.4647,
+        longitude: 35.0462,
+    },
+    {
+        name: 'Харків Стріт Фуд',
+        address: 'вул. Сумська, 1, Харків, Україна',
+        rating: 2.8,
+        latitude: 49.9935,
+        longitude: 36.2304,
+    },
 ];
 async function seedShops() {
     for (const shop of shops) {

@@ -9,6 +9,8 @@ import {
 @Injectable()
 export class ProductService {
   private static readonly MAX_LIMIT = 100;
+  private static readonly FALLBACK_IMAGE_URL =
+    'https://picsum.photos/seed/product-fallback/800/600';
 
   constructor(private readonly prisma: PrismaService) {}
 
@@ -87,6 +89,10 @@ export class ProductService {
 
     const mapped = filtered.map((p) => ({
       ...p,
+      imageUrl:
+        p.imageUrl && p.imageUrl.trim().length > 0
+          ? p.imageUrl
+          : ProductService.FALLBACK_IMAGE_URL,
       discountPercent:
         p.priceOriginal && p.priceOriginal > p.price
           ? Math.round((1 - p.price / p.priceOriginal) * 100)
@@ -109,7 +115,13 @@ export class ProductService {
       where: { id },
     });
     if (!product) throw new NotFoundException('Product not found');
-    return product;
+    return {
+      ...product,
+      imageUrl:
+        product.imageUrl && product.imageUrl.trim().length > 0
+          ? product.imageUrl
+          : ProductService.FALLBACK_IMAGE_URL,
+    };
   }
 
   async update(id: string, dto: UpdateProductDto) {

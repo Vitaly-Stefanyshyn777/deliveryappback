@@ -50,6 +50,13 @@ $ npm run start:prod
 
 ```
 
+## Static images (products/coupons)
+
+Backend serves static assets from `public/` under `/static`.
+
+- **URL**: `<BACKEND_URL>/static/...`
+- Seeds can use `PUBLIC_URL` to build absolute image links (defaults to `http://localhost:3300`).
+
 ## Test
 
 ```bash

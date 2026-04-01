@@ -530,3 +530,6 @@
 {"context":"InternalServerErrorException","level":"error","message":"To many requests -> (trace not provided !)","timestamp":"2025-09-17T14:54:54.219Z"}
 {"context":"InternalServerErrorException","level":"error","message":"To many requests -> (trace not provided !)","timestamp":"2025-09-17T14:54:54.273Z"}
 {"context":"NotFoundException","level":"error","message":"Cannot HEAD / -> (trace not provided !)","timestamp":"2025-09-17T18:47:43.191Z"}
+{"context":"InternalServerErrorException","level":"error","message":"To many requests -> (trace not provided !)","timestamp":"2026-03-31T20:25:39.140Z"}
+{"context":"InternalServerErrorException","level":"error","message":"To many requests -> (trace not provided !)","timestamp":"2026-03-31T20:25:39.200Z"}
+{"context":"InternalServerErrorException","level":"error","message":"To many requests -> (trace not provided !)","timestamp":"2026-03-31T20:25:39.265Z"}

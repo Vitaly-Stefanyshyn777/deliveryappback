@@ -41,7 +41,8 @@ let CouponService = class CouponService {
             },
         });
     }
-    async validate(code, total) {
+    async validate(code, opts) {
+        var _a;
         const now = new Date();
         const coupon = await this.prisma.coupon.findUnique({ where: { code } });
         if (!coupon || !coupon.isActive)
@@ -53,8 +54,27 @@ let CouponService = class CouponService {
         if (coupon.maxRedemptions &&
             coupon.usedRedemptions >= coupon.maxRedemptions)
             throw new common_1.BadRequestException('Coupon usage limit reached');
-        if (coupon.minOrderTotal && (total !== null && total !== void 0 ? total : 0) < coupon.minOrderTotal)
+        if (coupon.minOrderTotal && ((_a = opts === null || opts === void 0 ? void 0 : opts.total) !== null && _a !== void 0 ? _a : 0) < coupon.minOrderTotal)
             throw new common_1.BadRequestException('Order total is below minimum');
+        if ((opts === null || opts === void 0 ? void 0 : opts.cartId) && (coupon.appliesToCategory || coupon.appliesToProductId)) {
+            const cart = await this.prisma.cart.findUnique({
+                where: { id: opts.cartId },
+                include: { items: { include: { product: true } } },
+            });
+            if (!cart)
+                throw new common_1.NotFoundException('Cart not found');
+            const hasEligibleItem = cart.items.some((item) => {
+                var _a;
+                if (coupon.appliesToProductId)
+                    return item.productId === coupon.appliesToProductId;
+                if (coupon.appliesToCategory)
+                    return ((_a = item.product) === null || _a === void 0 ? void 0 : _a.category) === coupon.appliesToCategory;
+                return true;
+            });
+            if (!hasEligibleItem) {
+                throw new common_1.BadRequestException('Coupon is not applicable to cart items');
+            }
+        }
         const discountPercent = coupon.discountPercent || 0;
         const discountAmount = coupon.discountAmount || 0;
         return Object.assign(Object.assign({}, coupon), { discountPercent, discountAmount });

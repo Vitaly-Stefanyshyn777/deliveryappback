@@ -14,21 +14,21 @@ export declare class CouponController {
         appliesToProductId: string;
         appliesToCategory: string;
     }[]>;
-    validate(code: string, total?: string): Promise<{
+    validate(code: string, total?: string, cartId?: string): Promise<{
         discountPercent: number;
         discountAmount: number;
         id: string;
+        description: string;
+        imageUrl: string;
+        isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         code: string;
-        description: string;
         startsAt: Date;
         endsAt: Date;
-        isActive: boolean;
         maxRedemptions: number;
         usedRedemptions: number;
         minOrderTotal: number;
-        imageUrl: string;
         appliesToProductId: string;
         appliesToCategory: string;
     }>;

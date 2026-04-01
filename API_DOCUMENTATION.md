@@ -307,7 +307,12 @@ Upload an image by a remote URL.
       "productId": "product-uuid",
       "name": "Бургер Делюкс",
       "qty": 5,
-      "price": 450
+      "price": 450,
+      "product": {
+        "id": "product-uuid",
+        "name": "Бургер Делюкс",
+        "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"
+      }
     }
   ]
 }
@@ -667,3 +672,26 @@ curl -X GET "http://localhost:3300/api/v1/products?search=бургер&page=1&li
 ---
 
 _Документація оновлена: 16 січня 2025_
+
+---
+
+## 🎟️ Купони (Coupons)
+
+### GET /coupons/active
+
+Отримати список активних купонів.
+
+### GET /coupons/validate
+
+Перевірити купон по коду.
+
+**Query параметри:**
+
+- `code` (string, required) — код купона
+- `total` (number, optional) — сума замовлення для перевірки `minOrderTotal`
+- `cartId` (string, optional) — якщо купон має обмеження `appliesToCategory` або `appliesToProductId`, то при передачі `cartId` бекенд перевіряє, що в кошику є хоча б 1 позиція, на яку купон може застосовуватись
+
+**Важливо:**
+
+- Якщо купон прив’язаний до категорії (наприклад `appliesToCategory = "Піца"`), то він **не пройде валідацію** для кошика без товарів цієї категорії.
+- Якщо купон прив’язаний до конкретного товару (`appliesToProductId`), то він **не пройде валідацію** для кошика без цього товару.

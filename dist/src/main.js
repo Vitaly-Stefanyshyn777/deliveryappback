@@ -9,6 +9,8 @@ const swagger_1 = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
 const cors_1 = __importDefault(require("cors"));
 const cookie_parser_1 = __importDefault(require("cookie-parser"));
+const express_1 = __importDefault(require("express"));
+const path_1 = require("path");
 const app_module_1 = require("./modules/app/app.module");
 const global_constants_1 = require("./shared/constants/global.constants");
 const global_config_1 = require("./configs/global.config");
@@ -32,6 +34,7 @@ async function bootstrap() {
         credentials: true,
     }));
     app.use((0, cookie_parser_1.default)());
+    app.use('/static', express_1.default.static((0, path_1.join)(process.cwd(), 'public')));
     app.use('/', (req, res, next) => {
         if (req.path === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
             const data = {

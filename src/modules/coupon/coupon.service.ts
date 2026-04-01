@@ -35,7 +35,7 @@ export class CouponService {
     });
   }
 
-  async validate(code: string, total?: number) {
+  async validate(code: string, opts?: { total?: number; cartId?: string }) {
     const now = new Date();
     const coupon = await this.prisma.coupon.findUnique({ where: { code } });
     if (!coupon || !coupon.isActive)
@@ -49,8 +49,26 @@ export class CouponService {
       coupon.usedRedemptions >= coupon.maxRedemptions
     )
       throw new BadRequestException('Coupon usage limit reached');
-    if (coupon.minOrderTotal && (total ?? 0) < coupon.minOrderTotal)
+    if (coupon.minOrderTotal && (opts?.total ?? 0) < coupon.minOrderTotal)
       throw new BadRequestException('Order total is below minimum');
+
+    if (opts?.cartId && (coupon.appliesToCategory || coupon.appliesToProductId)) {
+      const cart = await this.prisma.cart.findUnique({
+        where: { id: opts.cartId },
+        include: { items: { include: { product: true } } },
+      });
+      if (!cart) throw new NotFoundException('Cart not found');
+
+      const hasEligibleItem = cart.items.some((item) => {
+        if (coupon.appliesToProductId) return item.productId === coupon.appliesToProductId;
+        if (coupon.appliesToCategory) return item.product?.category === coupon.appliesToCategory;
+        return true;
+      });
+
+      if (!hasEligibleItem) {
+        throw new BadRequestException('Coupon is not applicable to cart items');
+      }
+    }
 
     const discountPercent = coupon.discountPercent || 0;
     const discountAmount = coupon.discountAmount || 0;

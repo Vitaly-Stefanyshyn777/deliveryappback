@@ -77,7 +77,9 @@ let ProductService = ProductService_1 = class ProductService {
         const filtered = requireDiscount
             ? rawItems.filter((p) => p.priceOriginal != null && p.priceOriginal > p.price)
             : rawItems;
-        const mapped = filtered.map((p) => (Object.assign(Object.assign({}, p), { discountPercent: p.priceOriginal && p.priceOriginal > p.price
+        const mapped = filtered.map((p) => (Object.assign(Object.assign({}, p), { imageUrl: p.imageUrl && p.imageUrl.trim().length > 0
+                ? p.imageUrl
+                : ProductService_1.FALLBACK_IMAGE_URL, discountPercent: p.priceOriginal && p.priceOriginal > p.price
                 ? Math.round((1 - p.price / p.priceOriginal) * 100)
                 : 0 })));
         return {
@@ -96,7 +98,9 @@ let ProductService = ProductService_1 = class ProductService {
         });
         if (!product)
             throw new common_1.NotFoundException('Product not found');
-        return product;
+        return Object.assign(Object.assign({}, product), { imageUrl: product.imageUrl && product.imageUrl.trim().length > 0
+                ? product.imageUrl
+                : ProductService_1.FALLBACK_IMAGE_URL });
     }
     async update(id, dto) {
         const product = await this.findOne(id);
@@ -121,6 +125,7 @@ let ProductService = ProductService_1 = class ProductService {
     }
 };
 ProductService.MAX_LIMIT = 100;
+ProductService.FALLBACK_IMAGE_URL = 'https://picsum.photos/seed/product-fallback/800/600';
 ProductService = ProductService_1 = __decorate([
     (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [prisma_service_1.PrismaService])

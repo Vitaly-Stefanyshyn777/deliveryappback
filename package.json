@@ -18,8 +18,12 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
-    "prisma:seed": "ts-node prisma/seed.ts",
+    "prisma:seed": "node dist/prisma/seeds/index.js",
+    "prisma:seed:ts": "ts-node --transpile-only prisma/seeds/index.ts",
     "prisma:reset-demo": "node prisma/seeds/reset-demo-data.js"
+  },
+  "prisma": {
+    "seed": "node dist/prisma/seeds/index.js"
   },
   "dependencies": {
     "@aws-sdk/client-sqs": "^3.454.0",

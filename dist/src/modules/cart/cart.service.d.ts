@@ -78,7 +78,22 @@ export declare class CartService {
             createdAt: Date;
             updatedAt: Date;
         }, unknown, never> & {};
-        items: (import("@prisma/client/runtime").GetResult<{
+        items: ({
+            product: import("@prisma/client/runtime").GetResult<{
+                id: string;
+                name: string;
+                description: string;
+                price: number;
+                priceOriginal: number;
+                category: string;
+                imageUrl: string;
+                isActive: boolean;
+                isHit: boolean;
+                isNew: boolean;
+                createdAt: Date;
+                updatedAt: Date;
+            }, unknown, never> & {};
+        } & import("@prisma/client/runtime").GetResult<{
             id: string;
             orderId: string;
             productId: string;

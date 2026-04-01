@@ -9,7 +9,7 @@ export async function seedCoupons(): Promise<void> {
       description: '-10% на перше замовлення',
       discountPercent: 10,
       imageUrl:
-        'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800',
+        'https://picsum.photos/seed/coupon-welcome10/1200/600',
       isActive: true,
     },
     {
@@ -17,16 +17,16 @@ export async function seedCoupons(): Promise<void> {
       description: 'Безкоштовна доставка (еквівалент 100 грн)',
       discountAmount: 100,
       imageUrl:
-        'https://images.unsplash.com/photo-1520637836862-4d197d17c88a?w=800',
+        'https://picsum.photos/seed/coupon-freeship/1200/600',
       isActive: true,
     },
     {
-      code: 'ROSES15',
+      code: 'PIZZA15',
       description: '-15% на категорію Піца',
       discountPercent: 15,
       appliesToCategory: 'Піца',
       imageUrl:
-        'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800',
+        'https://picsum.photos/seed/coupon-pizza15/1200/600',
       isActive: true,
     },
   ] as const;

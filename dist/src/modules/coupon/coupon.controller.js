@@ -23,9 +23,9 @@ let CouponController = class CouponController {
     listActive() {
         return this.coupons.listActive();
     }
-    validate(code, total) {
+    validate(code, total, cartId) {
         const t = total ? Number(total) : undefined;
-        return this.coupons.validate(code, t);
+        return this.coupons.validate(code, { total: t, cartId });
     }
 };
 __decorate([
@@ -38,8 +38,9 @@ __decorate([
     (0, common_1.Get)('validate'),
     __param(0, (0, common_1.Query)('code')),
     __param(1, (0, common_1.Query)('total')),
+    __param(2, (0, common_1.Query)('cartId')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, String]),
+    __metadata("design:paramtypes", [String, String, String]),
     __metadata("design:returntype", void 0)
 ], CouponController.prototype, "validate", null);
 CouponController = __decorate([

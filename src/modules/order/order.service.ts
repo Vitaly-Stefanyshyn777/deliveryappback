@@ -40,7 +40,7 @@ export class OrderService {
               })),
             },
           },
-          include: { shop: true, items: true },
+          include: { shop: true, items: { include: { product: true } } },
         }),
       ])
       .then(([order]) => order);
@@ -57,7 +57,7 @@ export class OrderService {
         skip,
         take: limit,
         orderBy: { createdAt: 'desc' },
-        include: { shop: true, items: true },
+        include: { shop: true, items: { include: { product: true } } },
       }),
       this.prisma.order.count(),
     ]);
@@ -74,7 +74,7 @@ export class OrderService {
   async findOne(id: string) {
     const order = await this.prisma.order.findUnique({
       where: { id },
-      include: { shop: true, items: true },
+      include: { shop: true, items: { include: { product: true } } },
     });
     if (!order) throw new NotFoundException('Order not found');
     return order;
@@ -90,7 +90,7 @@ export class OrderService {
     const items = await this.prisma.order.findMany({
       where,
       orderBy: { createdAt: 'desc' },
-      include: { shop: true, items: true },
+      include: { shop: true, items: { include: { product: true } } },
     });
 
     return { items, total: items.length };

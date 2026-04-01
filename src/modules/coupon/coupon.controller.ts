@@ -13,8 +13,12 @@ export class CouponController {
   }
 
   @Get('validate')
-  validate(@Query('code') code: string, @Query('total') total?: string) {
+  validate(
+    @Query('code') code: string,
+    @Query('total') total?: string,
+    @Query('cartId') cartId?: string,
+  ) {
     const t = total ? Number(total) : undefined;
-    return this.coupons.validate(code, t);
+    return this.coupons.validate(code, { total: t, cartId });
   }
 }

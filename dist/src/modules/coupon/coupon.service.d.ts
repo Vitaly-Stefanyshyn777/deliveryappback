@@ -14,21 +14,24 @@ export declare class CouponService {
         appliesToProductId: string;
         appliesToCategory: string;
     }[]>;
-    validate(code: string, total?: number): Promise<{
+    validate(code: string, opts?: {
+        total?: number;
+        cartId?: string;
+    }): Promise<{
         discountPercent: number;
         discountAmount: number;
         id: string;
+        description: string;
+        imageUrl: string;
+        isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         code: string;
-        description: string;
         startsAt: Date;
         endsAt: Date;
-        isActive: boolean;
         maxRedemptions: number;
         usedRedemptions: number;
         minOrderTotal: number;
-        imageUrl: string;
         appliesToProductId: string;
         appliesToCategory: string;
     }>;
